@@ -26,15 +26,15 @@ and the runtime: one Maven reactor, one version (in the root POM), one CI. Their
 | `vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/` | `vauban` (CDI 4.1 Lite container, Java Modules native), `champollion` (JSON-P 2.1 + JSON-B 3.0), `cassini` (REST 4.0). |
 | `vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/` | `foy` (Servlet 6.1, transport via chappe, CDI via vauban), `peano` (Expression Language 6.0, on the `jakarta.el` API alone), `ibarra` (Pages 4.0, build-time page compilation, runs on `foy` with `peano`), `bodoni` (Standard Tag Library 3.0, tag handlers on the JSTL API alone; optional build-time inlining by `ibarra`), `mansart` (Data 1.0, JDBC pool and Transactions). |
 | `vidocq-components/vidocq-components-microprofile/` | `ravel` (Config 3.1), `knock` (Health 4.0), `dirac` (Metrics 5.1), `heisenberg` (Fault Tolerance 4.1), `cervantes` (JWT 2.1), `cyrano` (REST Client 4.0), `humboldt` (Telemetry 2.1), `grimm` (OpenAPI 4.1). |
-| `preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/` | Usable and released, not complete or not certified: `kerckhoffs` (Security 4.0; see its `PLAN.md` for the open Authentication/Authorization question), `noether` (Persistence 3.2; includes the non-published `noether-validation` test/TCK stopgap). |
-| `incubator/` | Built and tested, never released, not in the BOM (empty for now). |
+| `vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/` | Usable and released, not complete or not certified: `kerckhoffs` (Security 4.0; see its `PLAN.md` for the open Authentication/Authorization question), `noether` (Persistence 3.2; includes the non-published `noether-validation` test/TCK stopgap). |
+| `vidocq-incubator/` | Built and tested, never released, not in the BOM (empty for now). |
 | `vidocq-runtime/` | The runtime: orchestrator, extension SPI inspired by Quarkus, the runtime extensions, Maven plugin, CLI, dev mode, BOM, and the MicroProfile 7.2 readiness of the assembled runtime. |
 
 A component moves to the next maturity level in one commit: its folder moves to the same group path at that level,
 with the grouping POMs, `components.json` and the BOM.
 
 **Outside the monorepo, until they move:** `erasmus` (Bean Validation) and `tassis` (Messaging 3.1) go into the
-monorepo's `incubator/`; `verne` (template engine, no specification behind it) goes to the VCU organisation. Each
+monorepo's `vidocq-incubator/`; `verne` (template engine, no specification behind it) goes to the VCU organisation. Each
 keeps its own reactor, `.sdkmanrc`, `mvnw` and `AGENTS.md`, its multi-repo CI (it reads `Vidocq/dep-graph` and the
 workflow templates of `Vidocq/GestionProjet`), and builds against the monorepo's SNAPSHOTs (same GAVs). No module of
 the monorepo depends on them.

@@ -35,7 +35,7 @@ task) as siblings of `main`.
 |---|---|
 | `vidocq` | `vidocq` (the monorepo), `vidocq-docs`, `pages`, `governance`, `vidocq-benchmarks`, `vidocq-tutorial` |
 | `ci` | `ci`, `dep-graph`, `GestionProjet` |
-| `legacy` | `dep-graph`, `GestionProjet` (they serve only the repositories below), `erasmus`, `tassis` (both to the monorepo's `incubator/`), `verne` (to VCU) |
+| `legacy` | `dep-graph`, `GestionProjet` (they serve only the repositories below), `erasmus`, `tassis` (both to the monorepo's `vidocq-incubator/`), `verne` (to VCU) |
 | `vcu` | `vcu-template`, `vidocq_vcu_extension_lc4jcdi`, `vidocq_vcu_extension_vaadin`, `vaadin-on-vidocq` (organisation `VidocqCodeUniverse_VCU`) |
 | `code` | the projects with a Java build: `vidocq`, `vidocq-benchmarks`, `erasmus`, `tassis`, `verne`, the VCU extensions and `vaadin-on-vidocq` |
 | `docs` | `vidocq-docs`, `pages`, `vidocq-tutorial` |

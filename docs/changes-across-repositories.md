@@ -16,7 +16,7 @@ that case and the few repositories still around the monorepo.
 
 ## Repositories outside the monorepo
 
-`erasmus` and `tassis` (until they move into the monorepo's `incubator/`), `verne` (until it moves to VCU) and the
+`erasmus` and `tassis` (until they move into the monorepo's `vidocq-incubator/`), `verne` (until it moves to VCU) and the
 extensions of the `VidocqCodeUniverse_VCU` organisation build against the monorepo's SNAPSHOTs, with the same GAVs
 as before. The monorepo's pull request does not build them, so a monorepo change they must follow goes in two
 steps:

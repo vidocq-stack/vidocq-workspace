@@ -48,7 +48,7 @@ projects:
     tags: [ci]
 
   # dep-graph and GestionProjet serve the multi-repo CI of erasmus, tassis and
-  # verne only; archive them once those three have moved (incubator/ or VCU).
+  # verne only; archive them once those three have moved (vidocq-incubator/ or VCU).
   dep-graph:
     path: dep-graph/main
     url: git@codefloe.com:Vidocq/dep-graph.git
@@ -62,17 +62,17 @@ projects:
     tags: [ci, legacy]
 
   # --- Repositories not in the monorepo yet ----------------------------------
-  # erasmus and tassis go into the monorepo's incubator/, verne goes to VCU.
+  # erasmus and tassis go into the monorepo's vidocq-incubator/, verne goes to VCU.
   erasmus:
     path: erasmus/main
     url: git@codefloe.com:Vidocq/erasmus.git
-    desc: Bean Validation implementation (to incubator/)
+    desc: Bean Validation implementation (to vidocq-incubator/)
     tags: [code, legacy]
 
   tassis:
     path: tassis/main
     url: git@codefloe.com:Vidocq/tassis.git
-    desc: Messaging implementation (to incubator/)
+    desc: Messaging implementation (to vidocq-incubator/)
     tags: [code, legacy]
 
   verne:

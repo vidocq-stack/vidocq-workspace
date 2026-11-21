@@ -12,7 +12,7 @@ becomes of `vidocq-workspace`.
 | Monorepo                     | The existing `Vidocq/vidocq` repository. Its current content moves to `vidocq-runtime/`.       |
 | Repositories imported        | 21: `vidocq-parent`, `vidocq` and the 19 bricks listed in §3.                                   |
 | Repositories not touched     | `erasmus`, `tassis`, `verne`: their developers migrate them later, themselves.                 |
-| Maturity folders             | Three levels, each with the same group tree below it: `vidocq-components/` (stable), `preview/` (incomplete or not certified, but usable: `kerckhoffs`, `noether`), `incubator/` (not usable, empty at first). `peano`, `ibarra`, `bodoni` are stable. |
+| Maturity folders             | Three levels, each with the same group tree below it: `vidocq-components/` (stable), `vidocq-preview/` (incomplete or not certified, but usable: `kerckhoffs`, `noether`), `vidocq-incubator/` (not usable, empty at first). `peano`, `ibarra`, `bodoni` are stable. |
 | Flyway extension             | Stays in `vidocq-runtime/` until the VCU organisation exists.                                  |
 | langchain4j-cdi MCP extension | Goes to VCU (Yann, 2026-11-19). Like Flyway, it stays in `vidocq-runtime/` until VCU exists, unpublished (`maven.deploy.skip`) and out of the CLI catalog; it does not ship with 0.4.0. vidocq#204 moves to the VCU repository `vidocq_vcu_extension_lc4jcdi` (Yann, 2026-11-19). |
 | VCU organisation             | After the weekend (RFC step 6).                                                                |
@@ -39,6 +39,9 @@ SNAPSHOTs on `maven.vidocq.dev` at each merge to `main`, `io.vidocq:vidocq-paren
 
 ## 3. Target layout
 
+The two folders after `vidocq-components/` were named `preview/` and `incubator/` until 2026-11-21 (vidocq#732). The
+spike results of §4 and the weekend plan of §5 are records: they keep the names they were written with.
+
 ```
 vidocq/                                    Vidocq/vidocq
 ├── pom.xml                                root aggregator: one version, profiles incubator (on) and tck (off)
@@ -63,12 +66,12 @@ vidocq/                                    Vidocq/vidocq
 │   └── vidocq-components-microprofile/
 │       ├── ravel  knock  dirac  heisenberg
 │       └── cervantes  cyrano  humboldt  grimm
-├── preview/                               incomplete or not certified, usable: released, in the BOM
+├── vidocq-preview/                        incomplete or not certified, usable: released, in the BOM
 │   └── vidocq-components-jakartaee/
 │       └── vidocq-components-jakartaee-webprofile/
 │           ├── kerckhoffs                 Security 4.0
 │           └── noether                    Persistence
-├── incubator/                             not usable: built and tested, never released, not in the BOM
+├── vidocq-incubator/                      not usable: built and tested, never released, not in the BOM
 │   └── (same group tree, empty at first)
 └── vidocq-tck/                            runners now out of reactor: grimm-tck, mansart-data-tck,
                                            mansart-transactions-tck, champollion-protobuf-tck (profile tck)
@@ -78,19 +81,19 @@ vidocq/                                    Vidocq/vidocq
 
 ### Maturity levels
 
-`preview/` and `incubator/` repeat the group tree of `vidocq-components/` (without the `vidocq-components/`
+`vidocq-preview/` and `vidocq-incubator/` repeat the group tree of `vidocq-components/` (without the `vidocq-components/`
 level), so a module keeps its family at every level. A module moves between levels in one commit: move the folder
 to the same group path at the next level, update the root POM (and the BOM when it enters or leaves the release).
 
 | Level                | Folder               | Usable | Built and tested in CI | Released (Central) | In the BOM          | Certification claims |
 |----------------------|----------------------|--------|------------------------|--------------------|---------------------|----------------------|
 | Stable               | `vidocq-components/` | yes    | yes                    | yes                | yes                 | yes                  |
-| Preview              | `preview/`           | yes, at the user's choice | yes         | yes                | yes, marked preview | no                   |
-| Incubator            | `incubator/`         | no     | yes                    | no                 | no                  | no                   |
+| Preview              | `vidocq-preview/`    | yes, at the user's choice | yes         | yes                | yes, marked preview | no                   |
+| Incubator            | `vidocq-incubator/`  | no     | yes                    | no                 | no                  | no                   |
 
 ```mermaid
 flowchart LR
-    inc["incubator/<br/>not usable"] -->|"usable, incomplete<br/>(move folder, add to BOM)"| pre["preview/<br/>kerckhoffs · noether"]
+    inc["vidocq-incubator/<br/>not usable"] -->|"usable, incomplete<br/>(move folder, add to BOM)"| pre["vidocq-preview/<br/>kerckhoffs · noether"]
     pre -->|"complete and certified<br/>(move folder)"| st["vidocq-components/<br/>stable"]
 ```
 
@@ -157,7 +160,7 @@ Arrows read "depends on", at the level of the groups. The module-level graph com
 | ibarra        | `vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/ibarra`  | `[IBARRA]`      |
 | bodoni        | `vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/bodoni`  | `[BODONI]`      |
 | mansart       | `vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/mansart` | `[MANSART]`     |
-| noether       | `preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/noether`           | `[NOETHER]`     |
+| noether       | `vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/noether`    | `[NOETHER]`     |
 | ravel         | `vidocq-components/vidocq-components-microprofile/ravel`                              | `[RAVEL]`       |
 | knock         | `vidocq-components/vidocq-components-microprofile/knock`                              | `[KNOCK]`       |
 | dirac         | `vidocq-components/vidocq-components-microprofile/dirac`                              | `[DIRAC]`       |
@@ -166,7 +169,7 @@ Arrows read "depends on", at the level of the groups. The module-level graph com
 | cyrano        | `vidocq-components/vidocq-components-microprofile/cyrano`                             | `[CYRANO]`      |
 | humboldt      | `vidocq-components/vidocq-components-microprofile/humboldt`                           | `[HUMBOLDT]`    |
 | grimm         | `vidocq-components/vidocq-components-microprofile/grimm`                              | `[GRIMM]`       |
-| kerckhoffs    | `preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/kerckhoffs`        | `[KERCKHOFFS]`  |
+| kerckhoffs    | `vidocq-preview/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/kerckhoffs` | `[KERCKHOFFS]`  |
 
 Out-of-reactor TCK runners move from their brick to `vidocq-tck/<runner>` in a later commit of the same weekend,
 so `git log --follow` keeps their history.
@@ -180,8 +183,8 @@ so `git log --follow` keeps their history.
 - **`vidocq-parent`** stays a published module with its current coordinates: the repositories left outside
   inherit from it.
 - **`vidocq-bom`** lists every stable and preview module, the preview ones under a `<!-- preview -->` section,
-  and nothing from `incubator/`.
-- **Profiles**: `preview/` is a regular module of the root POM, built and released. `incubator` is a profile
+  and nothing from `vidocq-incubator/`.
+- **Profiles**: `vidocq-preview/` is a regular module of the root POM, built and released. `incubator` is a profile
   active by default (development and CI); the release runs with `-P '!incubator'`. `tck` stays off by default.
 - **Marking a preview module**: its Reference page in the docs carries a "Preview" banner (what is missing, what
   is not certified), and the runtime startup report lists the preview modules in use.
@@ -426,8 +429,8 @@ backup just before. erasmus, tassis and verne: later (Yann).
   Companion branches across repositories disappear inside the monorepo.
 - **A change under `vauban/` goes in its own PR, with its own test in `vauban/`** reproducing the problem without
   the module that found it. It must pass the CDI TCK and every stable dependent. Instruction for agents.
-- **Maturity levels** (§3): an unusable module lives on `main` in `incubator/`, never on a long-lived branch; a
-  usable but incomplete or uncertified one in `preview/`. Each move to the next level is one commit: move the
+- **Maturity levels** (§3): an unusable module lives on `main` in `vidocq-incubator/`, never on a long-lived branch; a
+  usable but incomplete or uncertified one in `vidocq-preview/`. Each move to the next level is one commit: move the
   folder to the same group path, update the root POM and the BOM.
 - **Versions live once**, in the root POM or the BOM.
 - **CODEOWNERS** per folder, if Codefloe supports it.
@@ -508,8 +511,8 @@ Each owner moves their repository with the same import script and the same table
 
 1. drain open PRs, freeze;
 2. `git filter-repo --to-subdirectory-filter <path>`, merge into `Vidocq/vidocq`;
-3. place it at the right level (`vidocq-components/`, `preview/` or `incubator/`, same group path) and add it to
-   the root POM, and to the BOM unless it is in `incubator/`;
+3. place it at the right level (`vidocq-components/`, `vidocq-preview/` or `vidocq-incubator/`, same group path) and add it to
+   the root POM, and to the BOM unless it is in `vidocq-incubator/`;
 4. align the version (erasmus is still on `0.3.0-SNAPSHOT`);
 5. transfer issues, archive the repository, remove it from `mani.yaml`'s `satellite` tag and from `dep-graph`.
 
