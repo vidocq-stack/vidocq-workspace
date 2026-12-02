@@ -45,6 +45,7 @@ ci/main
 dep-graph/main
 erasmus/main
 governance/main
+ide_plugins/main
 pages/main
 tassis/main
 vaadin-on-vidocq/main
@@ -52,6 +53,7 @@ vcu-template/main
 verne/main
 vidocq-benchmarks/main
 vidocq-docs/main
+vidocq-km/main
 vidocq-tutorial/main
 vidocq/main
 vidocq_vcu_extension_lc4jcdi/main

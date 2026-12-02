@@ -40,6 +40,12 @@ projects:
     desc: Step-by-step Vidocq tutorial (private for now)
     tags: [vidocq, docs]
 
+  vidocq-km:
+    path: vidocq-km/main
+    url: git@codefloe.com:Vidocq/vidocq-km.git
+    desc: Vidocq project knowledge management to keep dev and history info on the project
+    tags: [vidocq, docs, knowledge]
+
   # --- CI ------------------------------------------------------------------
   ci:
     path: ci/main
