@@ -175,15 +175,20 @@ Always `cd` into the monorepo checkout first (`vidocq/main/` or a worktree `vido
 root, with its wrapper:
 
 ```bash
-./mvnw install                              # what the branch changed and its dependents (gitflow-incremental-builder)
+./mvnw install                              # everything
+./fastbuild.sh --repo <scratch>/m2          # everything in parallel (-T 1C), the annotation processors first
+./fastbuild.sh --changed --repo <scratch>/m2   # what the branch changed and its dependents, in parallel
 ./mvnw -pl <module path> -am verify         # one module and what it needs
-./mvnw install -Dgib.disable=true           # everything
 ./mvnw install -P '!incubator'              # what a release builds
 ```
 
-The incremental build compares with `origin/main`: fetch first. A component depends on another at
-`${project.version}`. **Never install into `~/.m2` from a branch build**: add
-`-Dmaven.repo.local=<scratch>/m2 -Dmaven.repo.local.tail=$HOME/.m2/repository`, or stop at `verify`. A repository
+The incremental builder (gitflow-incremental-builder) is off by default since Vidocq/vidocq#965: the CI turns it on,
+and `./fastbuild.sh --changed` does too (it compares with `origin/main`: fetch first). It cannot read a git worktree,
+where it builds everything. Never run `./mvnw -T` on its own: Maven does not order the reactor by
+`<annotationProcessorPaths>`, so a module can compile before its processor, or with an older one from the repository;
+`./fastbuild.sh` builds the processors first. A component depends on another at `${project.version}`. **Never
+install into `~/.m2` from a branch build**: add `-Dmaven.repo.local=<scratch>/m2
+-Dmaven.repo.local.tail=$HOME/.m2/repository` (`--repo <scratch>/m2` for `./fastbuild.sh`), or stop at `verify`. A repository
 outside the monorepo builds on its own: `cd <repo>/main && ./mvnw -ntp install`.
 
 ## TCK runners
