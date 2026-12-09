@@ -53,32 +53,26 @@ projects:
     desc: Shared composite actions and reusable workflows (setup-maven, sonar-analysis, merge-bot, ...)
     tags: [ci]
 
-  # dep-graph and GestionProjet serve the multi-repo CI of erasmus, tassis and
-  # verne only; archive them once those three have moved (vidocq-incubator/ or VCU).
+  # dep-graph and GestionProjet serve the multi-repo CI of erasmus and verne only;
+  # archive them once those two have moved (vidocq-incubator/ or VCU).
   dep-graph:
     path: dep-graph/main
     url: git@codefloe.com:Vidocq/dep-graph.git
-    desc: Cross-repository dependency graph (erasmus, tassis, verne)
+    desc: Cross-repository dependency graph (erasmus, verne)
     tags: [ci, legacy]
 
   GestionProjet:
     path: GestionProjet/main
     url: git@codefloe.com:Vidocq/GestionProjet.git
-    desc: Multi-repo workflow templates (erasmus, tassis, verne)
+    desc: Multi-repo workflow templates (erasmus, verne)
     tags: [ci, legacy]
 
   # --- Repositories not in the monorepo yet ----------------------------------
-  # erasmus and tassis go into the monorepo's vidocq-incubator/, verne goes to VCU.
+  # erasmus goes into the monorepo's vidocq-incubator/, verne goes to VCU.
   erasmus:
     path: erasmus/main
     url: git@codefloe.com:Vidocq/erasmus.git
     desc: Bean Validation implementation (to vidocq-incubator/)
-    tags: [code, legacy]
-
-  tassis:
-    path: tassis/main
-    url: git@codefloe.com:Vidocq/tassis.git
-    desc: Messaging implementation (to vidocq-incubator/)
     tags: [code, legacy]
 
   verne:
