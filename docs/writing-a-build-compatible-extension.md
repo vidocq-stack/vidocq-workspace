@@ -145,8 +145,9 @@ public final class NoetherPersistenceExtension implements VidocqExtension { … 
   declared in the extension descriptor (`codegen = ...`), the BOM, the `dependencyManagement` of `vidocq-runtime/pom.xml` in the monorepo and the regenerated
   catalog. Without it the compilation does not see the extension, and nothing it adds reaches the code generated
   while compiling (Vidocq/vidocq#546).
-- A bean the Vidocq extension adds in `beforeStart` goes through `VaubanContainerBuilder.addHostBean(type, factory)`:
-  a holder that exists or not with the configuration of the start must leave the record valid.
+- A bean the Vidocq extension adds in `beforeStart` goes through `ContainerCustomizer.addHostBean(type, supplier)` of
+  the runtime SPI (Vidocq/vidocq#1175): a holder that exists or not with the configuration of the start must leave the
+  record valid.
 - A TCK or integration harness that lists a brick's beans one by one must list the start check too
   (`cervantes-tck`, Vidocq's `CervantesJwtIntegrationTest`).
 
