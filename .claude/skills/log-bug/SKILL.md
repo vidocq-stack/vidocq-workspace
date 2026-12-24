@@ -5,7 +5,7 @@ description: Append a new bug entry to the BUG.md of the current Vidocq componen
 
 # log-bug
 
-Append a bug entry to the `BUG.md` of the component that owns the bug, following the Vidocq convention defined in the workspace `AGENTS.md`.
+Append a bug entry to the `BUG.md` of the component that owns the bug, following the Vidocq convention defined in the workspace `AGENTS.md` and detailed in `TESTING-AND-REPORTING.md` of `Vidocq/governance`.
 
 ## When to invoke
 
@@ -15,13 +15,22 @@ Append a bug entry to the `BUG.md` of the component that owns the bug, following
 
 ## Procedure
 
+0. **A possible vulnerability is not logged here yet.** If a client could trigger the bug over the network (a crash, a hang, a memory or thread exhaustion, a leak, a secret exposed), stop and tell the user: they report it in private (`SECURITY.md` of `Vidocq/governance`). The entry is written later, in the pull request that fixes it, worded as an ordinary bug. Never write a crashing input or an unfixed stack trace into `BUG.md`.
+
 1. **Identify the component**: ask the user (or infer from the working directory / files being discussed) which component owns the bug.
    - In the monorepo (`vidocq/main/` or a worktree `vidocq/<branch>/`), the component's folder is listed in `components.json` (e.g. `vidocq-components/vidocq-components-microprofile/ravel`, `vidocq-runtime`). A large component may keep a `BUG.md` per sub-module folder (e.g. `mansart/mansart-transactions/`): use the one closest to the code.
    - Outside the monorepo (`erasmus`, `tassis`, `verne`, a VCU repository), the repository root.
 
 2. **Locate or create** `BUG.md` in that folder (next to its `pom.xml`).
 
-3. **Generate a short ID**: `BUG-<YYYYMMDD>-<NN>` where `NN` is the next free number for that day. A bug id is unique across the monorepo and the repositories around it: check the other `BUG.md` files (and the open branches) for that day before picking a number. If none is used, start at `01`.
+3. **Generate a short ID**: `BUG-<YYYYMMDD>-<NN>` where `NN` is the next free number for that day. A bug id is unique across the monorepo and the repositories around it: check the other `BUG.md` files (and the open branches) for that day before picking a number, from the checkout:
+
+   ```bash
+   git fetch origin
+   git grep -h -o -E 'BUG-YYYYMMDD-[0-9]+' origin/main -- '*BUG.md' | sort -u
+   ```
+
+   and the same on each open branch you know of (`git grep ... origin/<branch> -- '*BUG.md'`). If none is used, start at `01`. The monorepo's `pr.yml` refuses a duplicate (`.forgejo/scripts/check-bug-ids.py`).
 
 4. **Append a section** to `BUG.md` with this structure:
 
@@ -30,6 +39,8 @@ Append a bug entry to the `BUG.md` of the component that owns the bug, following
 
    - **Date**: YYYY-MM-DD
    - **Status**: OPEN
+   - **Severity**: <low | medium | high>, and who is affected
+   - **Issue**: #<n>, when the bug is not fixed in the pull request that records it (the issue names this id)
    - **Module**: <module/package or class>
    - **Symptom**: <observable behaviour, error message, failing test name>
    - **Minimal reproduction**:
