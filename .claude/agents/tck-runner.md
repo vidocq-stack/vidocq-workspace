@@ -19,8 +19,8 @@ its `components.json`). See the "TCK runners" section of the workspace `AGENTS.m
   give them a `<parent>`; run them through their script or with `-f <runner>/pom.xml`.
 - The runtime runners `vidocq-runtime/vidocq-runtime-integration-tests/vidocq-runtime-tck-*` certify the assembled
   runtime, behind `tck` too.
-- What the `TCK nightly` workflow runs for a component is named in its root POM (`ci.tck.modules`,
-  `ci.tck.command`). A pull request runs no TCK; it can dispatch `TCK nightly` on its branch with the component tags.
+- What the `TCK nightly` workflow runs for a component is named in its root POM (`ci.tck.projects`,
+  `ci.tck.command`; the old `ci.tck.modules` is still read, never use it in a new POM). A pull request runs no TCK; it can dispatch `TCK nightly` on its branch with the component tags.
 
 ## Scripts (run from the component folder)
 

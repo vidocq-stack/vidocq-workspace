@@ -209,7 +209,8 @@ outside the monorepo builds on its own: `cd <repo>/main && ./mvnw -ntp install`.
 A pull request runs no TCK. The `TCK nightly` workflow of the monorepo (`.forgejo/workflows/tck-nightly.yml`) runs
 them once a day, on demand (dispatched on a branch, with the component tags, e.g. `CASSINI,FOY`) and for a release:
 a pull request that needs one dispatches it on its branch. What it runs for a component is named in that
-component's root POM (`ci.tck.modules`, each run with `-Ptck`; `ci.tck.command`, run in its folder).
+component's root POM (`ci.tck.projects`, each run with `-Ptck`; `ci.tck.command`, run in its folder; the old name
+`ci.tck.modules` is still read, never use it in a new POM).
 
 Locally, the runners stay behind each component's **`tck` Maven profile**: a normal build neither downloads nor
 runs anything TCK-related. The entry point is the component's script, run from its folder

@@ -17,7 +17,7 @@ Append a benchmark run to the `BENCH.md` of the component under test, following 
 ## Procedure
 
 1. **Identify the component** that owns the benchmark.
-   - In the monorepo (`vidocq/main/` or a worktree `vidocq/<branch>/`), its folder is listed in `components.json` (e.g. `vidocq-components/vidocq-components-transport/chappe`, `vidocq-runtime`). A large component may keep a `BENCH.md` per sub-module folder (e.g. `mansart/mansart-pool/`): use the one closest to the code.
+   - In the monorepo (`vidocq/main/` or a worktree `vidocq/<branch>/`), its folder is listed in `components.json` (e.g. `vidocq-components/vidocq-components-transport/chappe`, `vidocq-runtime`). A large component may keep a `BENCH.md` per subproject folder (e.g. `mansart/mansart-pool/`): use the one closest to the code.
    - Outside the monorepo (`erasmus`, `tassis`, `verne`, `vidocq-benchmarks`, a VCU repository), the repository root.
 
 2. **Locate or create** `BENCH.md` in that folder.

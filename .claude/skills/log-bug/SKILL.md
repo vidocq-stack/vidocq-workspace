@@ -18,7 +18,7 @@ Append a bug entry to the `BUG.md` of the component that owns the bug, following
 0. **A possible vulnerability is not logged here yet.** If a client could trigger the bug over the network (a crash, a hang, a memory or thread exhaustion, a leak, a secret exposed), stop and tell the user: they report it in private (`SECURITY.md` of `Vidocq/governance`). The entry is written later, in the pull request that fixes it, worded as an ordinary bug. Never write a crashing input or an unfixed stack trace into `BUG.md`.
 
 1. **Identify the component**: ask the user (or infer from the working directory / files being discussed) which component owns the bug.
-   - In the monorepo (`vidocq/main/` or a worktree `vidocq/<branch>/`), the component's folder is listed in `components.json` (e.g. `vidocq-components/vidocq-components-microprofile/ravel`, `vidocq-runtime`). A large component may keep a `BUG.md` per sub-module folder (e.g. `mansart/mansart-transactions/`): use the one closest to the code.
+   - In the monorepo (`vidocq/main/` or a worktree `vidocq/<branch>/`), the component's folder is listed in `components.json` (e.g. `vidocq-components/vidocq-components-microprofile/ravel`, `vidocq-runtime`). A large component may keep a `BUG.md` per subproject folder (e.g. `mansart/mansart-transactions/`): use the one closest to the code.
    - Outside the monorepo (`erasmus`, `tassis`, `verne`, a VCU repository), the repository root.
 
 2. **Locate or create** `BUG.md` in that folder (next to its `pom.xml`).
@@ -41,7 +41,7 @@ Append a bug entry to the `BUG.md` of the component that owns the bug, following
    - **Status**: OPEN
    - **Severity**: <low | medium | high>, and who is affected
    - **Issue**: #<n>, when the bug is not fixed in the pull request that records it (the issue names this id)
-   - **Module**: <module/package or class>
+   - **Project**: <Maven project, package or class> (entries written before 2026-12-26 say **Module**; leave them as they are)
    - **Symptom**: <observable behaviour, error message, failing test name>
    - **Minimal reproduction**:
      ```
