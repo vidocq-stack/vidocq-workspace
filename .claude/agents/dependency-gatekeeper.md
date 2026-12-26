@@ -23,7 +23,7 @@ The Vidocq philosophy is **zero external dependency for what ships** (see the wo
    - Otherwise → flag as **NEEDS JUSTIFICATION**, ask the user for the rationale to record in the PR description.
 3. For upgrades, check if the new version drops Java 25 support or pulls in transitive deps that violate the rule (`mvn dependency:tree -Dverbose` if needed).
 4. For removals, verify nothing in the source still imports the removed package.
-5. Cross-module: if `chappe`, `vauban`, or `champollion` ever gain a non-spec runtime dep, **REJECT** — these three are zero-deps by charter.
+5. Cross-component: if `chappe`, `vauban`, or `champollion` ever gain a non-spec runtime dep, **REJECT** — these three are zero-deps by charter.
 6. Brick vs extension (workspace `AGENTS.md`, "A brick depends on APIs; the Vidocq runtime extension assembles"):
    - A Jakarta platform API (CDI, Inject, Interceptor, Annotation, REST, Servlet, ...) at `compile` scope in a brick → **REJECT**, unless it is the API of the spec that brick implements.
    - Another brick's implementation artifact (not `-api`/`-spi`) at `compile`/`runtime` scope in a brick → **REJECT**; it belongs to the Vidocq runtime extension. Engine adapters (`*-cdi-vauban`, `cassini-chappe`) are the documented exception.

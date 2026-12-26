@@ -21,7 +21,7 @@ and the runtime: one Maven reactor, one version (in the root POM), one CI. Their
 
 | Folder of the monorepo | What it holds |
 |---|---|
-| `vidocq-parent/` | The parent POM of every module; repositories outside the monorepo use it too. |
+| `vidocq-parent/` | The parent POM of every project; repositories outside the monorepo use it too. |
 | `vidocq-components/vidocq-components-transport/` | `chappe` (pure Java 25 HTTP/1.1 + HTTP/2 server, transport). |
 | `vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-core/` | `vauban` (CDI 4.1 Lite container, Java Modules native), `champollion` (JSON-P 2.1 + JSON-B 3.0), `cassini` (REST 4.0). |
 | `vidocq-components/vidocq-components-jakartaee/vidocq-components-jakartaee-webprofile/` | `foy` (Servlet 6.1, transport via chappe, CDI via vauban), `peano` (Expression Language 6.0, on the `jakarta.el` API alone), `ibarra` (Pages 4.0, build-time page compilation, runs on `foy` with `peano`), `bodoni` (Standard Tag Library 3.0, tag handlers on the JSTL API alone; optional build-time inlining by `ibarra`), `mansart` (Data 1.0, JDBC pool and Transactions). |
@@ -36,7 +36,7 @@ with the grouping POMs, `components.json` and the BOM.
 **Outside the monorepo, until they move:** `erasmus` (Bean Validation) and `tassis` (Messaging 3.1) go into the
 monorepo's `vidocq-incubator/`; `verne` (template engine, no specification behind it) goes to the VCU organisation. Each
 keeps its own reactor, `.sdkmanrc`, `mvnw` and `AGENTS.md`, its multi-repo CI (it reads `Vidocq/dep-graph` and the
-workflow templates of `Vidocq/GestionProjet`), and builds against the monorepo's SNAPSHOTs (same GAVs). No module of
+workflow templates of `Vidocq/GestionProjet`), and builds against the monorepo's SNAPSHOTs (same GAVs). No project of
 the monorepo depends on them.
 
 **Support repositories:** `vidocq-docs` (Antora docs site, English-only), `pages` (vidocq.dev site), `ci` (shared
@@ -60,10 +60,10 @@ MicroProfile components build on `vauban` (CDI) and, depending on the case, on `
 ## Changes that cross components or repositories
 
 - **Inside the monorepo, one pull request.** A shared API change fixes every caller in the same pull request: the
-  pull request build (gitflow-incremental-builder) builds and tests every module downstream of what changed, so a
+  pull request build (gitflow-incremental-builder) builds and tests every project downstream of what changed, so a
   change in `vauban` rebuilds almost the whole reactor. There are no companion branches in the monorepo.
 - **A change under `vauban/` goes in its own pull request, with its own test in `vauban/`** reproducing the problem
-  without the module that found it. It must pass the CDI TCK and every stable dependent.
+  without the project that found it. It must pass the CDI TCK and every stable dependent.
 - **Short-lived branches, small pull requests.** No feature on top of a feature: what another branch needs merges
   first; incomplete is fine if nothing breaks.
 - **A monorepo change that a repository outside (erasmus, tassis, verne) or a VCU extension must follow**: the
@@ -95,13 +95,25 @@ These rules apply to every repository of the ecosystem.
 
 ## Terminology
 
-Use **Java Modules** (or **Java module** for a single module) when referring to the Java Platform Module System. Do **not** use the abbreviation **JPMS** — in prose, identifiers, or documentation. In code identifiers, where a spaced term is impossible, use `module` (e.g. a module-path integration test is `*-module-it`, package `…moduleit`).
+Use **Java Modules** (or **Java module** for a single module) when referring to the Java Platform Module System. Do **not** use the abbreviation **JPMS** — in prose, identifiers, or documentation.
+
+**"Module" means a Java module, and only that** (Vidocq/vidocq#764):
+
+- **In identifiers**, `module` designates a Java module. Use it only where the code deals with Java modules: module
+  descriptors, the module path, module layers, generation or transformation of `module-info`. Otherwise leave the word
+  out. Where a spaced term is impossible, `module` alone is enough: a Java module path integration test is
+  `*-module-it`, package `…moduleit`.
+- **A Maven module is a *project*** (`subproject` in Maven 4 terms, where `<modules>` becomes `<subprojects>`), never
+  `module`: an artifactId, a class, a property, a resource name or a script that designates a Maven module says
+  `project` (or a more precise word such as `companion` or `extension`).
+- **In prose**, say "Java module" when the context does not make it obvious, "project" for a Maven module, and never
+  JPMS. An identifier older than this rule is renamed in a pull request of its own, not on the way.
 
 ## Vidocq ecosystem philosophy
 
 Cross-cutting rules that apply to **all** projects, unless an explicitly documented exception:
 
-- **Strict Java Modules** — every module has its own `module-info.java`, minimal `exports`, no unjustified `opens`, no classpath.
+- **Strict Java Modules** — every project that builds a jar is a Java module with its own `module-info.java`, minimal `exports`, no unjustified `opens`, no classpath.
 - **Maximum static code generation** — prefer the **Class-File API** (JEP 484) and APT to produce at compile time what would otherwise be runtime reflection. No dynamic proxies, no ASM/Byte Buddy, no on-the-fly reflection when it can be generated at `compile`/`process-classes`. AOT-compatible (GraalVM, Leyden CDS).
 - **Zero external dependency for what ships** — published libraries depend only on the Jakarta / MicroProfile specs they implement. The rule targets the **runtime**: build tooling (Maven plugins, packaging goals) runs on the build machine and never inside the application, so it may take a dependency when that avoids rewriting work already done elsewhere. Two conditions: the dependency is justified in the PR, and it is **named in the reference page of the module concerned**.
 - **A brick depends on APIs; the Vidocq runtime extension assembles** — a brick does not pick the implementations it runs on: its Vidocq runtime extension does, and so does an application server or an application that uses the brick alone. So the brick runs unchanged under Vidocq, on another CDI container, or in a WAR on a server (vidocq-workspace#15, #17):
@@ -117,7 +129,7 @@ Cross-cutting rules that apply to **all** projects, unless an explicitly documen
   - **asks `ExtensionPhase.isBuildTime()` only as a last resort** — an extension that asks runs again at each start; put that phase in a class of its own.
   - **reaches the processor path through the `-codegen` bundle of its Vidocq extension**, which adds its own beans with `addHostBean`, never `addBeanClass`.
   - **lists in `@io.vidocq.vauban.api.ClientProxies` every interface it registers as a synthetic bean of a normal scope** (`@ApplicationScoped`, `@TransactionScoped`, ...). The reason: Vauban generates a client proxy at build from the classes it compiles, and a synthetic bean has none. The freeze records its descriptor, not a proxy, and a deployment that runs its extensions at start has no build step. Without the list, the container builds a `java.lang.reflect.Proxy` at every start: every call goes through reflection, the boot is slower, nothing runs ahead of time, and every application prints the `RUNTIME CODE GENERATION FALLBACK` warning (Vauban BUG-20261113-19: Noether's `EntityManager` and `EntityManagerFactory`).
-    - **where**: on a class of a module compiled with `vauban-processor` that provides its `_VaubanComponents`. That is the `*-cdi-vauban` extension, or, for a container-neutral brick, its Vidocq runtime extension (`NoetherPersistenceExtension`).
+    - **where**: on a class of a project compiled with `vauban-processor` that provides its `_VaubanComponents`. That is the `*-cdi-vauban` extension, or, for a container-neutral brick, its Vidocq runtime extension (`NoetherPersistenceExtension`).
     - **what**: public interfaces only, no class, no `@Dependent` bean.
   - **is tested both ways** — the extensions run at start (TCK, Weld, Open Liberty), and frozen: `extensionsAtStart().ranAtStart()` is empty, the startup report says `cdi extensions  N extensions frozen at build`, and an invalid environment still stops the start.
 - **Mandatory TDD** — write the test (or the TCK scenario) before the code. Red → green → refactor.
@@ -135,7 +147,7 @@ Cross-cutting rules that apply to **all** projects, unless an explicitly documen
 
 SonarQube analyses the monorepo and the Java repositories outside it (`erasmus` is not wired yet); the tools plugged into the analysis, their
 settings and the pitfalls met so far are in `QUALITY.md`. The monorepo is one SonarQube project, key
-`the-vidocq-project`: `pr-validate` analyses the modules holding a changed file, from its own build, in blocking
+`the-vidocq-project`: `pr-validate` analyses the projects holding a changed file, from its own build, in blocking
 mode (a red gate fails the pull request), and the nightly build analyses `main`. A repository outside the monorepo
 has its own project, key `vidocq-<repository>`, in report mode: a red gate does not block a merge, but it turns
 `main`'s gate red. Read the SonarQube comment of a pull request before merging it, and leave no new issue behind.
@@ -147,13 +159,13 @@ branch plugin). From the monorepo checkout, with a personal token (*My Account �
 
 ```bash
 ./mvnw -ntp -Pquality verify     # what the branch changed and its dependents, with JaCoCo
-./mvnw -ntp -Pquality -Dgib.disable=true -pl <modules> \
+./mvnw -ntp -Pquality -Dgib.disable=true -pl <projects> \
   org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211:sonar \
   -Dsonar.host.url=https://sonar.vidocq.dev -Dsonar.token="$SONAR_TOKEN" \
   -Dsonar.projectKey=the-vidocq-project -Dsonar.branch.name=<branch> -Dsonar.newCode.referenceBranch=main
 ```
 
-`<modules>` is what the `sonar-scope` step of the monorepo's `.forgejo/workflows/pr.yml` computes: the modules
+`<projects>` is what the `sonar-scope` step of the monorepo's `.forgejo/workflows/pr.yml` computes: the projects
 holding a changed file and every aggregator above them up to `.` (the scanner refuses a reactor without them). In a
 repository outside the monorepo, run the same two commands from its checkout without `-Dgib.disable=true -pl …`,
 with `-Dsonar.projectKey=vidocq-<repository>`.
@@ -179,14 +191,14 @@ root, with its wrapper:
 ./mvnw install                              # everything
 ./fastbuild.sh --repo <scratch>/m2          # everything in parallel (-T 1C), the annotation processors first
 ./fastbuild.sh --changed --repo <scratch>/m2   # what the branch changed and its dependents, in parallel
-./mvnw -pl <module path> -am verify         # one module and what it needs
+./mvnw -pl <project path> -am verify        # one project and what it needs
 ./mvnw install -P '!incubator'              # what a release builds
 ```
 
 The incremental builder (gitflow-incremental-builder) is off by default since Vidocq/vidocq#965: the CI turns it on,
 and `./fastbuild.sh --changed` does too (it compares with `origin/main`: fetch first). It cannot read a git worktree,
 where it builds everything. Never run `./mvnw -T` on its own: Maven does not order the reactor by
-`<annotationProcessorPaths>`, so a module can compile before its processor, or with an older one from the repository;
+`<annotationProcessorPaths>`, so a project can compile before its processor, or with an older one from the repository;
 `./fastbuild.sh` builds the processors first. A component depends on another at `${project.version}`. **Never
 install into `~/.m2` from a branch build**: add `-Dmaven.repo.local=<scratch>/m2
 -Dmaven.repo.local.tail=$HOME/.m2/repository` (`--repo <scratch>/m2` for `./fastbuild.sh`), or stop at `verify`. A repository
@@ -207,7 +219,7 @@ runs anything TCK-related. The entry point is the component's script, run from i
 
 - **In-reactor under `-Ptck`**: `vauban-tck-runner`, `vauban-atinject-tck-runner`, `cassini-tck`, `champollion-tck`, `foy-tck`, `peano-tck`, `ibarra-tck`, `bodoni-tck`, `ravel-tck`, `knock-tck`, `dirac-tck`, `heisenberg-tck`, `cervantes-tck`, `cyrano-tck`, `humboldt-tck`, `kerckhoffs-tck`.
 - **Standalone POMs** (no `<parent>`), run with `-f` by their component's `ci.tck.command` or script: `grimm-tck`, `mansart-data-tck`, `mansart-transactions-tck`, `champollion-protobuf-tck`, `noether-jpa-tck`, `noether-validation-tck`. Check the component's `pom.xml` before asserting either state.
-- **Runtime runners**: `vidocq-runtime/vidocq-runtime-integration-tests/vidocq-runtime-tck-*` certify **the assembled runtime** (not the isolated components), behind `tck` too: `./mvnw -Ptck -pl vidocq-runtime/vidocq-runtime-integration-tests/<module> test`. The per-component runners remain authoritative for each implementation.
+- **Runtime runners**: `vidocq-runtime/vidocq-runtime-integration-tests/vidocq-runtime-tck-*` certify **the assembled runtime** (not the isolated components), behind `tck` too: `./mvnw -Ptck -pl vidocq-runtime/vidocq-runtime-integration-tests/<project> test`. The per-component runners remain authoritative for each implementation.
 - **History**: at the v0.2.0 tag every runner was out of its reactor (ShrinkWrap Maven Resolver could not parse `modelVersion 4.1.0`); the Antora docs of the 0.2.0 line reflect that state: do not "fix" those pages.
 
 erasmus and tassis keep their own TCK scripts (`erasmus-tck` in-reactor; `tassis/run-official-tck-messaging-3.1.sh`).
@@ -215,7 +227,7 @@ erasmus and tassis keep their own TCK scripts (`erasmus-tck` in-reactor; `tassis
 ## Per-component guides
 
 Read the targeted component's `AGENTS.md` and `README.md` before modifying its code — each documents its own
-conventions, modules and roadmap. In the monorepo they sit in the component's folder (`<component path>/AGENTS.md`,
+conventions, projects and roadmap. In the monorepo they sit in the component's folder (`<component path>/AGENTS.md`,
 paths in `components.json`); outside it, at the repository root.
 
 - **`AGENTS.md`** — conventions specific to the component. It takes precedence over this file in case of local divergence.

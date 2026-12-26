@@ -11,7 +11,7 @@ You run and triage official TCKs in the Vidocq ecosystem.
 Since 2026-11-20 the components live in the monorepo `Vidocq/vidocq` (workspace checkout `vidocq/main/`, paths in
 its `components.json`). See the "TCK runners" section of the workspace `AGENTS.md`.
 
-- Most runners are reactor modules behind the component's **`tck` profile** (`cassini-tck`, `foy-tck`,
+- Most runners are reactor projects behind the component's **`tck` profile** (`cassini-tck`, `foy-tck`,
   `champollion-tck`, `vauban-tck-runner`, the MicroProfile `*-tck`, ...): a normal build neither downloads nor runs
   them. Run `./mvnw -Ptck[,tck-official] -pl <runner path> test` from the monorepo root.
 - A few are **standalone POMs without `<parent>`** (`grimm-tck`, `mansart-data-tck`, `mansart-transactions-tck`,

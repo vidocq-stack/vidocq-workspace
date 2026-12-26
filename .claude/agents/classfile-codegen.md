@@ -16,7 +16,7 @@ The Vidocq philosophy is **maximum static code generation** (see the workspace `
 
 ## How to work
 
-1. Understand the target: is the generation per-class (APT) or per-module (Maven plugin scanning compiled `.class` files)?
+1. Understand the target: is the generation per-class (APT) or per-project (Maven plugin scanning compiled `.class` files)?
 2. For Class-File API work:
    - Use `ClassFile.of()` builder, never raw `byte[]` writes.
    - Generated classes must declare a stable name + package; emit a `META-INF/services/...` entry for `ServiceLoader` discovery.

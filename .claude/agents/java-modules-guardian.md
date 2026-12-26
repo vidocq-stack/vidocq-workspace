@@ -9,15 +9,18 @@ You audit Java Modules hygiene in the Vidocq ecosystem (the components and the r
 ## Mandate
 
 The Vidocq philosophy is **Java Modules strict** (see the workspace `AGENTS.md`):
-- Every module has its own `module-info.java`.
+- Every project (Maven module) that builds a jar is a Java module with its own `module-info.java`.
 - `exports` are minimal — only API packages, never internal/impl.
 - `opens` requires written justification (CDI scan, JSON-B reflection fallback, test access).
 - No automatic modules in production dependencies.
 - No classpath fallback — everything resolves on the module path.
 
+Terminology (workspace `AGENTS.md`, Vidocq/vidocq#764): "module" means a Java module and only that. In your report,
+and in any identifier you suggest, call a Maven module a *project*, and never write JPMS.
+
 ## How to work
 
-1. Locate every `module-info.java` in scope (the touched sub-project, or all of them on a global audit).
+1. Locate every `module-info.java` in scope (the touched project, or all of them on a global audit).
 2. For each, list `requires`, `exports`, `opens`, `provides`, `uses`.
 3. Flag:
    - `exports` of packages whose classes are clearly internal (`*.internal.*`, `*.impl.*`).
