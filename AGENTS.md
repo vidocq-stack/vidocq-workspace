@@ -81,6 +81,20 @@ This workspace is managed with **mani** (`mani.yaml`): each repository is cloned
 vidocq`. `mani run`/`mani exec` always need a target (`-a`/`-t`/`-p`). Full guide:
 `docs/working-with-mani-and-worktrees.md`.
 
+## Before coding
+
+These rules apply to every agent and every model. The details, and the mistakes behind them, are in
+`docs/agent-lessons.md`: read its section 1 before a task, and its section 6 before saying the task is done.
+
+- **Look for what exists, then write a one-page plan.** The plan says what the code already does, which open branches
+  and worktrees touch the subject, which component owns the change, and the result of a small test of the assumption
+  the design rests on. No code before that.
+- **Make your work visible.** Push your branch at its first commit, without a pull request: that starts no CI (except
+  for a branch named `docs/…`), and the other sessions see it with `git branch -r`. Name it after its subject, and
+  push it again at the end of each working session. Never push a possible vulnerability or its fix before the
+  maintainer agrees. The pull request comes when the work is ready, after the local SonarQube analysis.
+- **Review your own diff in a new session**, with section 6 of the lessons, before the pull request.
+
 ## Commit and pull request conventions
 
 These rules apply to every repository of the ecosystem.
