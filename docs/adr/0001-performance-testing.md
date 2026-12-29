@@ -81,6 +81,13 @@ commit SHA.
 
 ### The bench window
 
+> **Amended on 2026-12-29.** The CI and fuzzing runners of macuntu moved into virtual machines, which are not reachable
+> from the CI, on purpose. The window is therefore no longer opened by a workflow through Portainer: the maintainer
+> opens it from their machine, with `macuntu-mode.py` of the private infrastructure repository (modes `ci`, `bench`,
+> `soak` and `fuzz`; the machine goes back to `ci` by itself after the time asked for). `ci/bench-window` is removed: it
+> would start the old runner containers in double. The nightly and Saturday runs below were never scheduled, and need
+> a new design. The rest of this section is the original decision.
+
 macuntu also hosts two CI runners, `CodefloeRunnerMontreuil01` and `CodefloeRunnerMontreuil02`, each with its
 Docker-in-Docker container (`-dind`). Benchmarks and CI jobs never run at the same time:
 
