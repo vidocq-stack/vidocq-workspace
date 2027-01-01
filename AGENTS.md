@@ -169,13 +169,14 @@ has its own project, key `vidocq-<repository>`, in report mode: a red gate does 
 **An agent runs the SonarQube analysis on its changes before it pushes them**, and fixes every new issue first.
 This applies to the first push of a pull request and to every later push that changes code. A push sent back by the
 SonarQube comment costs a full CI round, and so does the fix after it. The server accepts branch analyses (community
-branch plugin). From the monorepo checkout, with a personal token (*My Account → Security*) in `SONAR_TOKEN`:
+branch plugin). From the monorepo checkout, with a personal token (*My Account → Security*) in the environment
+variable `SONAR_TOKEN`, which the scanner reads by itself (never `-Dsonar.token=` on the command line, see below):
 
 ```bash
 ./mvnw -ntp -Pquality verify     # what the branch changed and its dependents, with JaCoCo
 ./mvnw -ntp -Pquality -Dgib.disable=true -pl <projects> \
   org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211:sonar \
-  -Dsonar.host.url=https://sonar.vidocq.dev -Dsonar.token="$SONAR_TOKEN" \
+  -Dsonar.host.url=https://sonar.vidocq.dev \
   -Dsonar.projectKey=the-vidocq-project -Dsonar.branch.name=<branch> -Dsonar.newCode.referenceBranch=main
 ```
 
@@ -189,6 +190,24 @@ Then read the new issues and the gate of that branch, and fix them before the pu
 (`id=vidocq-<repository>` outside the monorepo).
 The gate also counts duplicated lines in new code (3 % at most): code repeated across sibling classes fails it
 even without an issue.
+
+**The local analysis does not show what the CI adds to it.** `pr-validate` compiles the analysed projects again with
+the `errorprone` profile of `vidocq-parent` and imports every Error Prone warning as an issue of severity INFO; the
+local commands above do not. So, before every code push, with or without a token, also compile the changed projects
+with Error Prone and fix every warning that falls on a line you changed (a few seconds a project):
+
+```bash
+./mvnw -ntp -o -Perrorprone -DskipTests -pl <projects> compile
+```
+
+Two findings that came back on 2027-01-01 after a green local review: Error Prone `ReferenceEquality` (`a == b` on
+objects; #1531), found by this compile in 7 s, and SonarQube `java:S1192` after a new constant whose literal the file
+still held in an earlier line (#1523): when you add a constant, search the whole file for its literal, not only your
+lines.
+
+**Never put the token on a command line.** A hook that rewrites or echoes a command can print it expanded. Read it
+inside the process that runs the analysis, from where you keep it (an environment variable set outside the command,
+the macOS keychain), and never write it to a file, a log or an agent's brief.
 
 ## Prerequisites (common to all projects)
 
