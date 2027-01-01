@@ -44,6 +44,17 @@ task) as siblings of `main`.
 `mani.yaml` is the reference; `mani list projects` prints the current list with
 its tags.
 
+`mani.yaml` lists public repositories only. mani stops at the first directory it
+does not find: one repository that a newcomer cannot clone would make
+`mani run -a install-hooks` fail for every other one, even with `sync: false`.
+If you have access to a private repository, clone it by hand at the usual place,
+and update it with git (the tasks run with `-a` do not reach it):
+
+```bash
+git clone git@codefloe.com:Vidocq/vidocq-km.git vidocq-km/main
+git -C vidocq-km/main config core.hooksPath "$PWD/.githooks"
+```
+
 ## mani — key use cases
 
 Install: `brew install mani` (or see the mani repository).

@@ -239,23 +239,25 @@ cd ~/vidocq-workspace/vidocq/main
 ```
 
 The build ends with `BUILD SUCCESS`. The first run is slower: Maven downloads itself and the
-dependencies. On `main` the build covers the whole reactor. On any other branch the
-[gitflow-incremental-builder](https://github.com/gitflow-incremental-builder/gitflow-incremental-builder)
-extension builds only the modules your branch changed (compared with `origin/main`: fetch first)
-and the modules that depend on them, with their tests:
+dependencies. `./mvnw` covers the whole reactor, on `main` and on any branch: for your daily work,
+name the project you change with `-pl`.
 
 ```bash
-./mvnw -ntp clean verify                                                      # what the branch changed, and its dependents
-./mvnw -ntp -pl vidocq-components/vidocq-components-transport/chappe/chappe-core -am verify   # one module and what it needs
-./mvnw -ntp clean verify -Dgib.disable=true                                   # everything
+./mvnw -ntp -pl vidocq-components/vidocq-components-transport/chappe/chappe-core -am clean verify   # one project and what it needs
+./fastbuild.sh --tests --goal verify --changed   # what the branch changed and its dependents, in parallel
+./fastbuild.sh --tests --goal verify             # everything, in parallel
 ```
+
+`--changed` compares your branch with `origin/main` (fetch first) through the
+[gitflow-incremental-builder](https://github.com/gitflow-incremental-builder/gitflow-incremental-builder). It works on
+a plain branch of `vidocq/main/` only: the builder cannot read a git worktree, where the script builds everything.
 
 Build with `clean`: a stale `target/` directory can hide a failure or invent one. The monorepo's
 `README.md` and `AGENTS.md` describe its layout; each component folder (its path is in
 `components.json`) has its own `README.md`, `AGENTS.md` and TCK scripts.
 
-**Changing two components together** is one branch and one build: the incremental build rebuilds
-and tests every module that depends on what you changed.
+**Changing two components together** is one branch and one pull request: its checks rebuild and test
+every project that depends on what you changed.
 
 **Trying a monorepo change in `erasmus`, `tassis` or `verne`** before it is merged: install the
 monorepo into a private local repository, then build the other repository against it with `-nsu`
@@ -302,11 +304,11 @@ The example fixes issue #42 of the monorepo, in Chappe, the HTTP server
    cd ../fix/42-header-without-colon
    ```
 
-4. **Write the test first**, make it pass, then clean up. Prove it: the incremental build
-   rebuilds Chappe and tests every module that depends on it.
+4. **Write the test first**, make it pass, then clean up. Prove it on the project you changed; the
+   checks of the pull request then build and test every project that depends on it.
 
    ```bash
-   ./mvnw -ntp clean verify
+   ./mvnw -ntp -pl vidocq-components/vidocq-components-transport/chappe/chappe-core -am clean verify
    ```
 
 5. **Commit.** Git signs the commit and the hook adds the `Signed-off-by:` line:

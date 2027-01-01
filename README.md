@@ -67,7 +67,7 @@ the pull request from your fork. In short, once your account and keys are ready:
 3. Build the monorepo from its root:
    ```bash
    cd vidocq/main
-   ./mvnw install                         # what your branch changed and its dependents
+   ./mvnw install                         # everything
    ./mvnw -pl <module path> -am verify    # one module and what it needs
    ```
    A branch build resolves the modules it does not rebuild from the Vidocq snapshot repository: declare it in
