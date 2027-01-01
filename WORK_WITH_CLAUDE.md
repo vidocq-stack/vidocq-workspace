@@ -241,7 +241,7 @@ is to be completed now), and prove it.
 
 - **Commits**: author and committer are **the human alone**, but **AI assistance is
   recorded via `Co-Authored-By`** (honest provenance, not legal co-authorship — an AI
-  is not an author: Thaler v. Perlmutter 2026), message in **English**.
+  is not an author: Thaler v. Perlmutter 2025), message in **English**.
   Cf. `AI-POLICY.md`.
 - **Language**: chat **FR** · code/Javadoc/comments/symbols **EN** · CI, commits, team
   messages **EN** · **Antora** docs **FR + EN** (`docs/fr`, `docs/en`).

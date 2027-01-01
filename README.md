@@ -87,6 +87,9 @@ A change to several components of the monorepo is one pull request. A monorepo c
 `erasmus`, `tassis`, `verne` or a VCU extension must follow is merged in two steps, the monorepo
 first: see **[docs/changes-across-repositories.md](docs/changes-across-repositories.md)**.
 
+The use of AI tools in contributions (who the author is, what to declare, what stays with a person) is
+ruled by **[AI-POLICY.md](AI-POLICY.md)**.
+
 How the code is measured (the SonarQube server, the CI action that feeds it, the tools plugged
 into it and their settings) is in **[QUALITY.md](QUALITY.md)**.
 Where each component stands on its SonarQube cleanup and its performance work (done, in

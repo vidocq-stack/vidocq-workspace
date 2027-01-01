@@ -104,8 +104,8 @@ These rules apply to every repository of the ecosystem.
 - **Conventional Commits, in English**, with the project ticket when there is one (e.g. `fix(core): … (#123)`).
 - **Monorepo pull request titles** — `[WIP]` first while not ready (Forgejo then blocks the merge button), one tag per component touched (`components.json`: `[VAUBAN]`, `[RUNTIME]`, …) plus `[BOM]`, `[TCK]`, `[BUILD]`, `[CI]`, `[DOCS]` where they apply, then the Conventional Commits title: `[WIP] [NOETHER] fix(persistence): flush order on nested transactions (#123)`. Details: the monorepo's `AGENTS.md`.
 - **Monorepo merges are manual**: the maintainer merges; an agent reports a pull request ready and does not arm a merge.
-- **Author and committer: the human alone.** An AI is not an author (Thaler v. Perlmutter, 2026).
-- **AI assistance recorded via `Co-Authored-By:`** naming the tool (e.g. `Co-Authored-By: Claude Opus 4.x <noreply@anthropic.com>`, or the Codex equivalent) on the commits it helped produce. This is an honest **provenance record, not a claim of legal co-authorship**, consistent with the project's "AI-assisted" positioning. Reference rule: `AI-POLICY.md`, which prevails in case of doubt.
+- **Author and committer: the human alone.** An AI is not an author (*Thaler v. Perlmutter*, D.C. Circuit, 2025).
+- **AI assistance recorded via `Co-Authored-By:`** naming the tool (e.g. `Co-Authored-By: Claude Opus 4.x <noreply@anthropic.com>`, or the Codex equivalent) on the commits it helped produce. This is an honest **provenance record, not a claim of legal co-authorship**, consistent with the project's "AI-assisted" positioning. Reference rule: [`AI-POLICY.md`](AI-POLICY.md), which prevails in case of doubt.
 
 ## Terminology
 
